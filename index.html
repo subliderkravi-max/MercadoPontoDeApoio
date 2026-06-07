@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mercado Ponto De Apoio</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+/* FUNDO PRINCIPAL */
+body{
+    background:#f5f9ff;
+    overflow-x:hidden;
+}
+
+/* HERO LIMPO */
+.hero{
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    background:linear-gradient(135deg,#0057d9,#007bff);
+    color:white;
+    padding:20px;
+}
+
+.hero h1{
+    font-size:3rem;
+    margin-bottom:15px;
+}
+
+.hero p{
+    font-size:1.2rem;
+    max-width:600px;
+}
+
+/* BOTÃO MENU */
+.menu-btn{
+    position:fixed;
+    top:20px;
+    left:20px;
+    background:white;
+    color:#0057d9;
+    border:none;
+    padding:12px 14px;
+    font-size:18px;
+    border-radius:8px;
+    cursor:pointer;
+    z-index:2000;
+    box-shadow:0 4px 10px rgba(0,0,0,0.2);
+}
+
+/* SIDEBAR */
+.sidebar{
+    position:fixed;
+    top:0;
+    left:-380px;
+    width:360px;
+    height:100vh;
+    background:white;
+    z-index:1500;
+    box-shadow:2px 0 20px rgba(0,0,0,0.2);
+    transition:0.3s;
+    overflow-y:auto;
+    padding:20px;
+}
+
+.sidebar.open{
+    left:0;
+}
+
+.sidebar h2{
+    color:#0057d9;
+    margin-bottom:15px;
+}
+
+/* SEÇÕES */
+.section{
+    margin-bottom:12px;
+    border:1px solid #eee;
+    border-radius:10px;
+    overflow:hidden;
+}
+
+.section-title{
+    background:#0057d9;
+    color:white;
+    padding:12px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.section-content{
+    display:none;
+    padding:10px;
+    background:#f9fbff;
+}
+
+.section-content ul{
+    padding-left:18px;
+}
+
+.section-content li,
+.section-content p{
+    font-size:14px;
+    margin:5px 0;
+}
+
+/* WHATSAPP */
+.whatsapp{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    width:60px;
+    height:60px;
+    background:#25D366;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    box-shadow:0 6px 18px rgba(0,0,0,0.3);
+    z-index:2000;
+    transition:0.3s;
+}
+
+.whatsapp:hover{
+    transform:scale(1.1);
+}
+
+/* RESPONSIVO */
+@media(max-width:600px){
+    .hero h1{
+        font-size:2.2rem;
+    }
+
+    .sidebar{
+        width:100%;
+        left:-100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- BOTÃO MENU -->
+<button class="menu-btn" onclick="toggleSidebar()">☰</button>
+
+<!-- SIDEBAR -->
+<div class="sidebar" id="sidebar">
+
+    <h2>Mercado Ponto De Apoio</h2>
+
+    <!-- INFO -->
+    <div class="section">
+        <div class="section-title" onclick="toggleSection(this)">
+            📍 Informações
+        </div>
+        <div class="section-content">
+            <p><strong>Endereço:</strong><br> Jorge Luis Medeiros Domingues Nº 62</p>
+            <p><strong>Telefone:</strong><br> +55 51 9867-7183</p>
+            <p><strong>Horário:</strong><br> 06:00 às 00:00</p>
+            <p>Funcionamento contínuo, sem pausa ao meio-dia.</p>
+        </div>
+    </div>
+
+    <!-- MERCEARIA -->
+    <div class="section">
+        <div class="section-title" onclick="toggleSection(this)">
+            🛒 1. Mercearia e Despensa
+        </div>
+        <div class="section-content">
+            <ul>
+                <li>Arroz</li>
+                <li>Feijão</li>
+                <li>Óleo de soja</li>
+                <li>Açúcar</li>
+                <li>Sal</li>
+                <li>Macarrão</li>
+                <li>Molhos</li>
+                <li>Farinha</li>
+                <li>Café</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- PADARIA -->
+    <div class="section">
+        <div class="section-title" onclick="toggleSection(this)">
+            🥖 2. Padaria
+        </div>
+        <div class="section-content">
+            <ul>
+                <li>Pão francês</li>
+                <li>Pão de forma</li>
+                <li>Biscoitos</li>
+                <li>Chocolates</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- LATICINIOS -->
+    <div class="section">
+        <div class="section-title" onclick="toggleSection(this)">
+            🧀 3. Laticínios
+        </div>
+        <div class="section-content">
+            <ul>
+                <li>Leite UHT</li>
+                <li>Queijos</li>
+                <li>Presunto</li>
+                <li>Manteiga</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- BEBIDAS -->
+    <div class="section">
+        <div class="section-title" onclick="toggleSection(this)">
+            🥤 5. Bebidas
+        </div>
+        <div class="section-content">
+            <ul>
+                <li>Água mineral</li>
+                <li>Refrigerantes</li>
+                <li>Sucos</li>
+                <li>Cervejas</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- CONGELADOS -->
+    <div class="section">
+        <div class="section-title" onclick="toggleSection(this)">
+            🍕 6. Congelados
+        </div>
+        <div class="section-content">
+            <ul>
+                <li>Pizzas</li>
+                <li>Lasanhas</li>
+                <li>Hambúrgueres</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- LIMPEZA -->
+    <div class="section">
+        <div class="section-title" onclick="toggleSection(this)">
+            🧽 7. Limpeza
+        </div>
+        <div class="section-content">
+            <ul>
+                <li>Sabão em pó</li>
+                <li>Detergente</li>
+                <li>Desinfetante</li>
+                <li>Água sanitária</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- UTILIDADES -->
+    <div class="section">
+        <div class="section-title" onclick="toggleSection(this)">
+            🐶 9. Utilidades e Pet
+        </div>
+        <div class="section-content">
+            <ul>
+                <li>Ração</li>
+                <li>Pilhas</li>
+                <li>Velas</li>
+                <li>Carvão</li>
+            </ul>
+        </div>
+    </div>
+
+</div>
+
+<!-- HOME (SÓ O QUE VOCÊ PEDIU) -->
+<section class="hero">
+    <h1>Mercado Ponto De Apoio</h1>
+    <p>
+        Tudo o que você precisa no seu dia a dia em um só lugar.
+        Qualidade, economia e atendimento próximo de você!
+    </p>
+</section>
+
+<!-- WHATSAPP -->
+<a class="whatsapp"
+href="https://wa.me/555198677183?text=Olá!%20Gostaria%20de%20informações%20sobre%20o%20Mercado%20Ponto%20De%20Apoio."
+target="_blank">
+
+<svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="white">
+<path d="M20.52 3.48A11.79 11.79 0 0 0 12.06 0C5.67 0 .5 5.17.5 11.56c0 2.04.53 4.03 1.54 5.79L0 24l6.83-2.01a11.52 11.52 0 0 0 5.23 1.26h.01c6.39 0 11.56-5.17 11.56-11.56 0-3.09-1.2-6-3.11-8.21ZM12.07 21.2a9.65 9.65 0 0 1-4.93-1.35l-.35-.2-4.05 1.19 1.2-3.94-.23-.38a9.67 9.67 0 0 1-1.49-5.16c0-5.35 4.35-9.7 9.71-9.7a9.64 9.64 0 0 1 6.84 2.84 9.65 9.65 0 0 1 2.84 6.85c0 5.35-4.35 9.7-9.7 9.7Zm5.32-7.28c-.29-.15-1.71-.84-1.97-.94-.26-.1-.45-.15-.64.15-.19.29-.74.94-.9 1.13-.17.19-.33.21-.62.07-.29-.15-1.22-.45-2.32-1.44-.86-.77-1.44-1.72-1.61-2.01-.17-.29-.02-.45.13-.59.13-.13.29-.33.44-.5.15-.17.19-.29.29-.48.1-.19.05-.36-.02-.5-.07-.15-.64-1.54-.88-2.11-.23-.55-.47-.48-.64-.49h-.55c-.19 0-.5.07-.76.36-.26.29-1 1-1 2.44s1.03 2.83 1.17 3.03c.15.19 2.05 3.13 4.96 4.39.69.3 1.23.48 1.65.62.69.22 1.32.19 1.82.12.56-.08 1.71-.7 1.95-1.38.24-.67.24-1.25.17-1.38-.07-.13-.26-.2-.55-.35Z"/>
+</svg>
+
+</a>
+
+<script>
+function toggleSidebar(){
+    document.getElementById("sidebar").classList.toggle("open");
+}
+
+function toggleSection(el){
+    let content = el.nextElementSibling;
+    content.style.display = (content.style.display === "block") ? "none" : "block";
+}
+</script>
+
+</body>
+</html>
